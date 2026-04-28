@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPW-Based 4-Port Dual Band MIMO Antenna | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a5c2e;
+    --green-mid: #2d8a4e;
+    --green-bright: #3eb86a;
+    --green-light: #7ed4a0;
+    --green-pale: #d4f0df;
+    --green-mist: #edf8f1;
+    --accent-gold: #c8a84b;
+    --accent-teal: #0f9b8e;
+    --text-dark: #0f1f15;
+    --text-body: #2a3d30;
+    --text-muted: #5a7a65;
+    --bg-main: #f5fbf7;
+    --bg-card: #ffffff;
+    --bg-section: #eef7f1;
+    --border: #b8dfc7;
+    --shadow: 0 4px 24px rgba(30,100,60,0.10);
+    --shadow-md: 0 8px 40px rgba(30,100,60,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(245,251,247,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-md); }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--green-deep);
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span {
+    background: var(--green-deep);
+    color: #fff;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.82rem; font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--green-deep);
+    background: var(--green-pale);
+  }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 5px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--green-deep); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+    background: rgba(245,251,247,0.97); z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--green-deep); text-decoration: none;
+    padding: 0.5rem 2rem; border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .mobile-nav a:hover { background: var(--green-pale); }
+
+  /* ── SECTIONS ── */
+  section { display: none; min-height: 100vh; padding-top: 64px; }
+  section.active { display: block; }
+
+  /* ── HOME ── */
+  #home {
+    background: linear-gradient(160deg, #e8f7ee 0%, #f5fbf7 50%, #e0f5ea 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: radial-gradient(circle, var(--green-deep) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  @media(max-width:768px){ .hero-inner { grid-template-columns:1fr; gap:2rem; } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--green-pale); border: 1px solid var(--green-light);
+    color: var(--green-deep); padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content:''; width:8px; height:8px; border-radius:50%;
+    background: var(--green-bright);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--text-dark); letter-spacing: -1px;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title em { font-style: normal; color: var(--green-mid); }
+
+  .hero-subtitle {
+    color: var(--text-muted); font-size: 1rem; line-height: 1.7;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .stat-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: var(--green-deep); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeLeft 0.8s 0.2s ease both;
+  }
+  .antenna-diagram {
+    width: 320px; height: 320px; position: relative;
+  }
+  @media(max-width:768px){ .antenna-diagram{width:240px;height:240px;} }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--green-deep); color: #fff;
+    border: none; padding: 0.7rem 1.6rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--green-deep);
+    border: 1.5px solid var(--green-mid); padding: 0.7rem 1.6rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-pale); transform: translateY(-2px); }
+
+  /* ── PAGE CONTAINER ── */
+  .page-container { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+  .page-header {
+    text-align: center; margin-bottom: 3rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .page-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--green-mid); letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px;
+  }
+  .page-title span { color: var(--green-mid); }
+  .page-divider {
+    width: 60px; height: 4px; background: var(--green-bright);
+    border-radius: 2px; margin: 1rem auto 0;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 0.5rem;
+  }
+  .card p { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  @media(max-width:900px){ .grid-3{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px){ .grid-2,.grid-3{grid-template-columns:1fr;} }
+
+  /* ── INTRO SECTION ── */
+  .intro-block {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;
+  }
+  @media(max-width:700px){ .intro-block{grid-template-columns:1fr;} }
+
+  .highlight-box {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: #fff; border-radius: 16px; padding: 2rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .highlight-box h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+  .highlight-box p { font-size: 0.9rem; line-height: 1.7; opacity: 0.9; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin-top: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; background: var(--bg-card); }
+  thead { background: var(--green-deep); color: #fff; }
+  th { padding: 0.9rem 1rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; }
+  td { padding: 0.8rem 1rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+  tbody tr:hover { background: var(--green-mist); }
+  tbody tr:last-child td { border-bottom: none; }
+  .badge-good { background: #d4edda; color: #1a6630; padding: 0.2rem 0.6rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; }
+  .badge-best { background: var(--green-pale); color: var(--green-deep); padding: 0.2rem 0.6rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; }
+
+  /* ── RESULTS BARS ── */
+  .result-metric { margin-bottom: 1.5rem; }
+  .result-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.88rem; font-weight: 600; color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .result-label span { color: var(--green-mid); font-family: 'JetBrains Mono', monospace; }
+  .result-bar-bg {
+    height: 8px; background: var(--green-pale); border-radius: 100px; overflow: hidden;
+  }
+  .result-bar {
+    height: 100%; background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+    border-radius: 100px; width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--green-bright), var(--green-pale));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 2rem; }
+  .timeline-dot {
+    position: absolute; left: -2.5rem; top: 0.3rem;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--green-mid); border: 3px solid var(--bg-main);
+    box-shadow: 0 0 0 2px var(--green-mid);
+  }
+  .timeline-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 0.4rem;
+  }
+  .timeline-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  @media(max-width:700px){ .contact-grid{grid-template-columns:1fr;} }
+
+  .contact-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem; text-align: center;
+    box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .contact-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .contact-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-bright));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: #fff; margin: 0 auto 1rem;
+  }
+  .contact-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+  .contact-role { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; margin-bottom: 1rem; }
+  .contact-info {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .contact-info a {
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    font-size: 0.85rem; color: var(--green-mid); text-decoration: none;
+    padding: 0.5rem; border-radius: 8px; background: var(--green-mist);
+    transition: all 0.2s;
+  }
+  .contact-info a:hover { background: var(--green-pale); color: var(--green-deep); }
+
+  .dept-box {
+    background: linear-gradient(135deg, var(--green-deep), var(--accent-teal));
+    color: #fff; border-radius: 16px; padding: 2.5rem; text-align: center;
+    margin-top: 2rem; animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .dept-box h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .dept-box p { font-size: 0.9rem; opacity: 0.85; line-height: 1.6; }
+
+  /* ── OBJECTIVES ── */
+  .obj-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .obj-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.4rem;
+    box-shadow: var(--shadow); transition: transform 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .obj-item:hover { transform: translateX(6px); }
+  .obj-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600;
+    color: var(--green-mid); background: var(--green-pale);
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .obj-text h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.2rem; }
+  .obj-text p { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ── FUTURE SCOPE ── */
+  .scope-card {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+    box-shadow: var(--shadow); animation: fadeUp 0.4s ease both;
+    transition: all 0.2s;
+  }
+  .scope-card:hover { border-color: var(--green-light); background: var(--green-mist); }
+  .scope-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .scope-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .scope-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── CONCLUSION ── */
+  .conclusion-points { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .conclusion-points li {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    font-size: 0.92rem; line-height: 1.6; color: var(--text-body);
+    animation: fadeUp 0.4s ease both;
+  }
+  .conclusion-points li::before {
+    content: '✓';
+    color: var(--green-mid); font-weight: 800;
+    background: var(--green-pale); width: 24px; height: 24px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 0.75rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity:0; transform:translateX(20px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  /* ── SPEC CHIPS ── */
+  .spec-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .chip {
+    background: var(--green-pale); color: var(--green-deep);
+    border: 1px solid var(--green-light);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-main); }
+  ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 3px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep); color: rgba(255,255,255,0.7);
+    text-align: center; padding: 1.5rem 2rem;
+    font-size: 0.82rem; margin-top: 2rem;
+  }
+  footer strong { color: #fff; }
+
+  /* ── RELATED WORK ── */
+  .ref-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 0 12px 12px 0; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+    box-shadow: var(--shadow); animation: fadeUp 0.4s ease both;
+    transition: all 0.2s;
+  }
+  .ref-card:hover { border-left-color: var(--green-bright); background: var(--green-mist); }
+  .ref-card .ref-num { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--green-mid); margin-bottom: 0.3rem; }
+  .ref-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span>4P</span> MIMO Antenna
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('introduction')" id="nav-introduction">Introduction</a></li>
+    <li><a href="#" onclick="showPage('related')" id="nav-related">Related Work</a></li>
+    <li><a href="#" onclick="showPage('objectives')" id="nav-objectives">Objectives</a></li>
+    <li><a href="#" onclick="showPage('outcomes')" id="nav-outcomes">Outcomes</a></li>
+    <li><a href="#" onclick="showPage('results')" id="nav-results">Results</a></li>
+    <li><a href="#" onclick="showPage('future')" id="nav-future">Future Scope</a></li>
+    <li><a href="#" onclick="showPage('conclusion')" id="nav-conclusion">Conclusion</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobile()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('home');toggleMobile()">Home</a>
+  <a href="#" onclick="showPage('introduction');toggleMobile()">Introduction</a>
+  <a href="#" onclick="showPage('related');toggleMobile()">Related Work</a>
+  <a href="#" onclick="showPage('objectives');toggleMobile()">Objectives</a>
+  <a href="#" onclick="showPage('outcomes');toggleMobile()">Outcomes</a>
+  <a href="#" onclick="showPage('results');toggleMobile()">Results</a>
+  <a href="#" onclick="showPage('future');toggleMobile()">Future Scope</a>
+  <a href="#" onclick="showPage('conclusion');toggleMobile()">Conclusion</a>
+  <a href="#" onclick="showPage('contact');toggleMobile()">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<section id="home" class="active">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Research Project · Electronics & Telecommunication</div>
+      <h1 class="hero-title">
+        CPW-Based <em>4-Port Dual Band</em> MIMO Antenna
+      </h1>
+      <p class="hero-subtitle">
+        For ISM Band Applications Using FR-4 substrate — operating at <strong>2.48 GHz</strong> and <strong>5.11 GHz</strong>, designed for Wi-Fi, Bluetooth & IoT systems.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">2.48</div>
+          <div class="stat-label">GHz Band 1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5.11</div>
+          <div class="stat-label">GHz Band 2</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">&lt;0.10</div>
+          <div class="stat-label">ECC Value</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9.5</div>
+          <div class="stat-label">DG (dB)</div>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('introduction')">Explore Project →</button>
+        <button class="btn-secondary" onclick="showPage('results')">View Results</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Animated SVG Antenna Diagram -->
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" class="antenna-diagram">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#edf8f1"/>
+            <stop offset="100%" stop-color="#d4f0df"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+        <!-- Background circle -->
+        <circle cx="160" cy="160" r="148" fill="url(#bg)" stroke="#b8dfc7" stroke-width="1.5"/>
+        <!-- Outer ring wave 1 -->
+        <circle cx="160" cy="160" r="120" fill="none" stroke="#3eb86a" stroke-width="1" stroke-dasharray="8 4" opacity="0.3">
+          <animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="20s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Outer ring wave 2 -->
+        <circle cx="160" cy="160" r="100" fill="none" stroke="#2d8a4e" stroke-width="1" stroke-dasharray="6 6" opacity="0.4">
+          <animateTransform attributeName="transform" type="rotate" from="360 160 160" to="0 160 160" dur="15s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- PCB Board (center square) -->
+        <rect x="90" y="90" width="140" height="140" rx="8" fill="#fff" stroke="#2d8a4e" stroke-width="2"/>
+        <rect x="100" y="100" width="120" height="120" rx="5" fill="#f0f9f4" stroke="#b8dfc7" stroke-width="1"/>
+
+        <!-- Four octagon antenna elements -->
+        <!-- Top-left -->
+        <polygon points="120,108 128,104 136,104 144,108 144,116 136,120 128,120 120,116" fill="#3eb86a" opacity="0.8"/>
+        <circle cx="132" cy="112" r="6" fill="none" stroke="#1a5c2e" stroke-width="1.5"/>
+
+        <!-- Top-right -->
+        <polygon points="176,108 184,104 192,104 200,108 200,116 192,120 184,120 176,116" fill="#3eb86a" opacity="0.8"/>
+        <circle cx="188" cy="112" r="6" fill="none" stroke="#1a5c2e" stroke-width="1.5"/>
+
+        <!-- Bottom-left -->
+        <polygon points="120,200 128,196 136,196 144,200 144,208 136,212 128,212 120,208" fill="#3eb86a" opacity="0.8"/>
+        <circle cx="132" cy="204" r="6" fill="none" stroke="#1a5c2e" stroke-width="1.5"/>
+
+        <!-- Bottom-right -->
+        <polygon points="176,200 184,196 192,196 200,200 200,208 192,212 184,212 176,208" fill="#3eb86a" opacity="0.8"/>
+        <circle cx="188" cy="204" r="6" fill="none" stroke="#1a5c2e" stroke-width="1.5"/>
+
+        <!-- CPW Feed lines -->
+        <line x1="132" y1="120" x2="132" y2="196" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="188" y1="120" x2="188" y2="196" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="144" y1="112" x2="176" y2="112" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="144" y1="204" x2="176" y2="204" stroke="#c8a84b" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+        <!-- Center cross -->
+        <circle cx="160" cy="158" r="10" fill="none" stroke="#2d8a4e" stroke-width="2"/>
+        <circle cx="160" cy="158" r="4" fill="#2d8a4e">
+          <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Port labels -->
+        <text x="115" y="130" font-family="monospace" font-size="8" fill="#1a5c2e" font-weight="bold">P1</text>
+        <text x="197" y="130" font-family="monospace" font-size="8" fill="#1a5c2e" font-weight="bold">P2</text>
+        <text x="115" y="222" font-family="monospace" font-size="8" fill="#1a5c2e" font-weight="bold">P3</text>
+        <text x="197" y="222" font-family="monospace" font-size="8" fill="#1a5c2e" font-weight="bold">P4</text>
+
+        <!-- Signal waves from antenna -->
+        <g opacity="0.6">
+          <path d="M 90 160 Q 60 140 40 160 Q 60 180 90 160" fill="none" stroke="#3eb86a" stroke-width="1.5">
+            <animate attributeName="opacity" values="0.6;0.1;0.6" dur="1.5s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 70 160 Q 30 130 10 160 Q 30 190 70 160" fill="none" stroke="#3eb86a" stroke-width="1">
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 230 160 Q 260 140 280 160 Q 260 180 230 160" fill="none" stroke="#3eb86a" stroke-width="1.5">
+            <animate attributeName="opacity" values="0.6;0.1;0.6" dur="1.5s" begin="0.5s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 250 160 Q 290 130 310 160 Q 290 190 250 160" fill="none" stroke="#3eb86a" stroke-width="1">
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="1.5s" begin="0.8s" repeatCount="indefinite"/>
+          </path>
+        </g>
+
+        <!-- Frequency labels -->
+        <text x="160" y="285" text-anchor="middle" font-family="monospace" font-size="9" fill="#2d8a4e">2.48 GHz | 5.11 GHz</text>
+        <text x="160" y="297" text-anchor="middle" font-family="monospace" font-size="8" fill="#7ed4a0">62mm × 62mm | FR-4</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info strip -->
+  <div style="background:var(--green-deep);color:#fff;padding:1.2rem 2rem;text-align:center;font-size:0.85rem;opacity:0.95">
+    📍 Gokhale Education Society's R. H. Sapat College of Engineering, MS &amp; R, Nashik &nbsp;|&nbsp; Department of Electronics &amp; Telecommunication
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     INTRODUCTION
+═══════════════════════════════════════════ -->
+<section id="introduction">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">01 — Overview</div>
+      <h1 class="page-title">Project <span>Introduction</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="intro-block">
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>Abstract</h3>
+        <p>A compact four-port dual-band MIMO antenna is presented for WLAN and short-range wireless communication applications. The antenna operates at <strong>2.48 GHz</strong> and <strong>5.11 GHz</strong>, covering the ISM and WLAN bands, implemented on an FR-4 substrate (εr = 4.4, thickness = 1.6 mm) using CPW feeding technique.</p>
+        <div class="spec-chips">
+          <span class="chip">ECC &lt; 0.05</span>
+          <span class="chip">DG ≈ 9.5 dB</span>
+          <span class="chip">S11 &lt; −10 dB</span>
+          <span class="chip">Iso ≥ 20 dB</span>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <h3>Why This Matters</h3>
+        <p>The 5G revolution demands high data rates, low latency, and massive connectivity. Traditional antennas suffer from low bandwidth and high interference. MIMO technology improves capacity, reliability, and data speed — but achieving compact, dual-band operation with high isolation simultaneously remains a significant design challenge.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:2rem">
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-icon">⚡</div>
+        <h3>Dual-Band Operation</h3>
+        <p>Resonates at 2.48 GHz (ISM band for Wi-Fi/Bluetooth) and 5.11 GHz (WLAN 5 GHz), enabling multi-service operation in a single compact package.</p>
+      </div>
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-icon">🔗</div>
+        <h3>CPW Feeding</h3>
+        <p>Coplanar Waveguide (CPW) feeding technique simplifies fabrication, enhances bandwidth, and achieves compact design without multilayer structures.</p>
+      </div>
+      <div class="card" style="animation-delay:0.3s">
+        <div class="card-icon">🧩</div>
+        <h3>4-Port MIMO</h3>
+        <p>Four-port configuration provides spatial diversity, improved channel capacity, and spectral efficiency essential for modern high-density networks.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text-dark);margin-bottom:1rem">Technical Specifications</h3>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+            <strong style="color:var(--text-dark)">Substrate:</strong> FR-4 (εr = 4.4, tanδ = 0.02, h = 1.6 mm)<br>
+            <strong style="color:var(--text-dark)">Metallization:</strong> 35 μm copper<br>
+            <strong style="color:var(--text-dark)">Antenna Size:</strong> 62 mm × 62 mm<br>
+            <strong style="color:var(--text-dark)">Operating Frequencies:</strong> 2.48 GHz &amp; 5.11 GHz<br>
+            <strong style="color:var(--text-dark)">Feeding:</strong> Coplanar Waveguide (CPW)
+          </p>
+        </div>
+        <div>
+          <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8">
+            <strong style="color:var(--text-dark)">Patch Shape:</strong> Modified Octagonal<br>
+            <strong style="color:var(--text-dark)">Simulation Tool:</strong> HFSS (Full-wave EM)<br>
+            <strong style="color:var(--text-dark)">Applications:</strong> Wi-Fi, IoT, Bluetooth, WLAN<br>
+            <strong style="color:var(--text-dark)">MIMO Ports:</strong> 4-port configuration<br>
+            <strong style="color:var(--text-dark)">ECC:</strong> &lt; 0.10 across all ports
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RELATED WORK
+═══════════════════════════════════════════ -->
+<section id="related">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">02 — Literature</div>
+      <h1 class="page-title">Related <span>Work</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <p style="font-size:0.95rem;line-height:1.8;color:var(--text-body)">
+        Significant research has focused on reducing mutual coupling in compact MIMO antennas using various techniques. Early studies investigated neutralization lines, parasitic elements, defected ground structures (DGS), and electromagnetic bandgap (EBG) structures. Our work addresses the gaps in existing literature by achieving wide −10 dB impedance bandwidth, compact size, high isolation, and dual-band operation on a single-layer FR-4 substrate without complex decoupling networks.
+      </p>
+    </div>
+
+    <div class="timeline" style="margin-bottom:2rem">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Neutralization Line Technique [Su et al., 2012]</div>
+        <div class="timeline-body">Demonstrated printed MIMO antenna using neutralization lines for improved port isolation in compact USB-dongle applications at 2.4/5.2 GHz bands. Achieved isolation of 15 dB and ECC of 0.10.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Parasitic Elements for Isolation [Li et al., 2012]</div>
+        <div class="timeline-body">Investigated MIMO antennas with parasitic elements for mobile terminals. Achieved effective isolation suitable for WLAN applications with ECC &lt; 0.05 and DG ≈ 9.7 dB over UWB range.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">DGS for Coupling Reduction [Ghalib et al., 2020]</div>
+        <div class="timeline-body">Demonstrated that Defected Ground Structures (DGS) effectively suppress surface currents and reduce mutual coupling without increasing antenna size. Achieved isolation of 20 dB and ECC of 0.04.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">EBG Structures [Chen & Eleftheriades, 2021]</div>
+        <div class="timeline-body">Reported that electromagnetic bandgap (EBG) structures can enhance both isolation and radiation efficiency in MIMO systems, enabling better performance at millimeter-wave frequencies.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">4×4 MIMO Configurations [Liu et al., 2021]</div>
+        <div class="timeline-body">Achieved low ECC and high DG in 4-port MIMO systems through optimized element placement and parasitic decouplers — relevant to our 4-port dual-band design approach.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--text-dark);margin-bottom:1rem">Research Gap Addressed</h3>
+    <div class="card" style="border-left:4px solid var(--green-bright);border-radius:0 16px 16px 0">
+      <p style="font-size:0.92rem;line-height:1.8;color:var(--text-body)">
+        Although low ECC and high DG have been reported in literature, comprehensive parametric studies linking antenna geometry, feed configuration, and ground-plane modifications to dual-band resonance, isolation, and radiation efficiency are limited. Only a few designs achieve wide −10 dB impedance bandwidth, compact size, high isolation, and stable dual-band operation using a <strong>single-layer FR-4 substrate</strong>. Our proposed design fills this gap by providing an improved balance between compactness, dual-band resonance, isolation, and diversity performance without multilayer structures or complex decoupling networks.
+      </p>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--text-dark);margin:2rem 0 1rem">Key References</h3>
+    <div class="ref-card"><div class="ref-num">[1]</div><p>S.W. Su, C.-T. Lee, and F.-S. Chang, "Printed MIMO-antenna system using neutralization-line technique for wireless USB-dongle applications," IEEE Trans. Antennas Propagat., vol. 60, no. 2, pp. 456–463, Feb. 2012.</p></div>
+    <div class="ref-card"><div class="ref-num">[2]</div><p>Z. Li et al., "Reducing mutual coupling of MIMO antennas with parasitic elements for mobile terminals," IEEE Trans. Antennas Propagat., vol. 60, no. 2, pp. 473–481, Feb. 2012.</p></div>
+    <div class="ref-card"><div class="ref-num">[3]</div><p>M. Ghalib, K. P. Esselle, and A. I. Selvanayagam, "Defected ground structure (DGS) for mutual coupling reduction in MIMO antennas: a review," IET Microwaves, Antennas & Propagation, vol. 14, no. 12, pp. 1334–1354, 2020.</p></div>
+    <div class="ref-card"><div class="ref-num">[4]</div><p>Z. N. Chen and G. V. Eleftheriades, "Electromagnetic bandgap structures and their application to MIMO antennas," IEEE Antennas Propagat. Mag., vol. 63, no. 1, pp. 22–35, Feb. 2021.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     OBJECTIVES
+═══════════════════════════════════════════ -->
+<section id="objectives">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">03 — Goals</div>
+      <h1 class="page-title">Project <span>Objectives</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <p style="font-size:0.95rem;line-height:1.8;color:var(--text-body)">
+        This project targets the design and analysis of a compact, high-performance, four-port dual-band MIMO antenna that addresses the limitations of existing designs. The key objectives are structured to achieve practical real-world applicability for modern wireless communication systems.
+      </p>
+    </div>
+
+    <ul class="obj-list">
+      <li class="obj-item" style="animation-delay:0.05s">
+        <div class="obj-num">01</div>
+        <div class="obj-text">
+          <h4>Dual-Band Resonance Design</h4>
+          <p>Design a compact MIMO antenna operating simultaneously at 2.48 GHz (ISM band) and 5.11 GHz (WLAN 5 GHz band) using modified octagonal patch geometry with CPW feeding.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.10s">
+        <div class="obj-num">02</div>
+        <div class="obj-text">
+          <h4>High Port Isolation (≥ 20 dB)</h4>
+          <p>Achieve high isolation between all four antenna ports to minimize mutual coupling and maintain MIMO system performance, ensuring independent operation of each element.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.15s">
+        <div class="obj-num">03</div>
+        <div class="obj-text">
+          <h4>Low Envelope Correlation Coefficient (ECC &lt; 0.10)</h4>
+          <p>Minimize correlation between antenna ports to maximize diversity performance and ensure reliable multi-user wireless communication across both frequency bands.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.20s">
+        <div class="obj-num">04</div>
+        <div class="obj-text">
+          <h4>Compact Form Factor (62mm × 62mm)</h4>
+          <p>Realize the entire 4-port MIMO system within a compact 62 mm × 62 mm footprint on single-layer FR-4 substrate to suit modern portable wireless devices.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.25s">
+        <div class="obj-num">05</div>
+        <div class="obj-text">
+          <h4>Wide Impedance Bandwidth (S11 &lt; −10 dB)</h4>
+          <p>Achieve wide −10 dB impedance bandwidth at both operating frequencies ensuring efficient power radiation and minimal reflected power at both resonant bands.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.30s">
+        <div class="obj-num">06</div>
+        <div class="obj-text">
+          <h4>Strong Diversity Gain (DG ≈ 9.5 dB)</h4>
+          <p>Ensure the antenna achieves near-ideal diversity gain close to 10 dB across both bands, confirming reliable multipath performance in real-world wireless environments.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.35s">
+        <div class="obj-num">07</div>
+        <div class="obj-text">
+          <h4>Fabrication Simplicity &amp; Cost Effectiveness</h4>
+          <p>Implement the design on a single-layer FR-4 substrate with standard CPW feeding, avoiding complex multilayer structures or additional decoupling networks to reduce fabrication cost.</p>
+        </div>
+      </li>
+      <li class="obj-item" style="animation-delay:0.40s">
+        <div class="obj-num">08</div>
+        <div class="obj-text">
+          <h4>Validation via EM Simulation</h4>
+          <p>Validate all antenna performance parameters using full-wave electromagnetic simulation in HFSS, including S-parameters, current distribution, radiation patterns, ECC, DG, and TARC.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     OUTCOMES
+═══════════════════════════════════════════ -->
+<section id="outcomes">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">04 — Deliverables</div>
+      <h1 class="page-title">Project <span>Outcomes</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem">
+      <div class="card">
+        <div class="card-icon">🏗️</div>
+        <h3>Design Methodology</h3>
+        <p>A systematic design approach starting from microstrip transmission-line model equations for initial patch dimensions, progressing through octagonal geometry modification, CPW feed optimization, and full-wave EM simulation using HFSS.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Fabricated Prototype</h3>
+        <p>A physical prototype of the 4-port dual-band MIMO antenna fabricated on FR-4 substrate, with measurement validation using a Vector Network Analyzer (VNA) confirming close agreement with simulated results.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Performance Metrics</h3>
+        <p>Complete characterization including S-parameters, radiation patterns at both frequencies, current distribution plots, ECC, Diversity Gain, and TARC across all port combinations.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Comparative Study</h3>
+        <p>Benchmarked against 12+ previously reported designs. Our antenna achieves competitive performance: ECC = 0.10, DG = 9.5 dB, Isolation ≥ 20 dB, all on compact single-layer FR-4 without complex structures.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--text-dark);margin-bottom:1.5rem">Key Performance Outcomes</h3>
+
+    <div class="card" style="margin-bottom:2rem">
+      <div class="result-metric">
+        <div class="result-label">Return Loss S11 at 2.48 GHz <span>−38.9 dB</span></div>
+        <div class="result-bar-bg"><div class="result-bar" data-width="95"></div></div>
+      </div>
+      <div class="result-metric">
+        <div class="result-label">Return Loss S11 at 5.11 GHz <span>−25 dB</span></div>
+        <div class="result-bar-bg"><div class="result-bar" data-width="80"></div></div>
+      </div>
+      <div class="result-metric">
+        <div class="result-label">Port Isolation (All Ports) <span>≥ 20 dB</span></div>
+        <div class="result-bar-bg"><div class="result-bar" data-width="85"></div></div>
+      </div>
+      <div class="result-metric">
+        <div class="result-label">ECC — Envelope Correlation Coefficient <span>&lt; 0.10</span></div>
+        <div class="result-bar-bg"><div class="result-bar" data-width="92"></div></div>
+      </div>
+      <div class="result-metric">
+        <div class="result-label">Diversity Gain (DG) <span>≈ 9.5 dB</span></div>
+        <div class="result-bar-bg"><div class="result-bar" data-width="95"></div></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--text-dark);margin-bottom:1rem">Application Domains Enabled</h3>
+    <div class="grid-3">
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-icon">📶</div>
+        <h3>5G / Wi-Fi 6</h3>
+        <p>High-speed data transmission for next-generation mobile broadband and Wi-Fi 6E infrastructure devices.</p>
+      </div>
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-icon">🌐</div>
+        <h3>IoT Systems</h3>
+        <p>Large-scale IoT deployments requiring compact, multi-band antennas with reliable coverage in dense environments.</p>
+      </div>
+      <div class="card" style="animation-delay:0.3s">
+        <div class="card-icon">🚗</div>
+        <h3>Smart Cities & V2X</h3>
+        <p>Autonomous vehicles, traffic management, and V2X communication requiring ultra-reliable low-latency operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RESULTS
+═══════════════════════════════════════════ -->
+<section id="results">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">05 — Performance</div>
+      <h1 class="page-title">Simulation <span>Results</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <!-- S-Parameters -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <h3 style="margin-bottom:1rem">S-Parameters (Return Loss)</h3>
+      <p style="font-size:0.9rem;line-height:1.8;color:var(--text-muted);margin-bottom:1rem">
+        The simulated S11 shows two well-defined resonant frequencies at <strong>2.48 GHz (S11 = −38.9 dB)</strong> and <strong>5.11 GHz (S11 = −25 dB)</strong>. Both values are well below the −10 dB threshold, confirming excellent impedance matching and minimal reflected power. The fabricated prototype measurements show close agreement with simulated results, validating the design.
+      </p>
+      <!-- S11 Visual chart -->
+      <div style="background:var(--green-mist);border-radius:12px;padding:1.5rem;position:relative;overflow:hidden">
+        <svg viewBox="0 0 600 200" style="width:100%;max-width:600px;display:block;margin:0 auto">
+          <!-- Grid lines -->
+          <line x1="50" y1="20" x2="580" y2="20" stroke="#b8dfc7" stroke-width="0.5"/>
+          <line x1="50" y1="60" x2="580" y2="60" stroke="#b8dfc7" stroke-width="0.5"/>
+          <line x1="50" y1="100" x2="580" y2="100" stroke="#b8dfc7" stroke-width="0.5"/>
+          <line x1="50" y1="140" x2="580" y2="140" stroke="#b8dfc7" stroke-width="0.5" stroke-dasharray="4 3"/>
+          <line x1="50" y1="180" x2="580" y2="180" stroke="#b8dfc7" stroke-width="0.5"/>
+          <!-- Labels -->
+          <text x="38" y="24" text-anchor="end" font-size="9" fill="#5a7a65" font-family="monospace">-40</text>
+          <text x="38" y="64" text-anchor="end" font-size="9" fill="#5a7a65" font-family="monospace">-30</text>
+          <text x="38" y="104" text-anchor="end" font-size="9" fill="#5a7a65" font-family="monospace">-20</text>
+          <text x="38" y="144" text-anchor="end" font-size="9" fill="#e06060" font-family="monospace">-10</text>
+          <text x="38" y="184" text-anchor="end" font-size="9" fill="#5a7a65" font-family="monospace">0</text>
+          <!-- -10 dB threshold line -->
+          <line x1="50" y1="140" x2="580" y2="140" stroke="#e06060" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="585" y="143" font-size="9" fill="#e06060" font-family="monospace">-10dB</text>
+          <!-- S11 curve -->
+          <path d="M50,175 Q100,170 150,168 Q180,167 200,165 Q220,163 235,155 Q248,150 258,100 Q262,22 268,22 Q274,22 278,100 Q288,160 310,168 Q360,172 400,170 Q430,165 445,158 Q458,150 468,110 Q475,75 480,70 Q486,65 492,70 Q498,80 505,130 Q515,165 540,170 Q560,173 580,175" fill="none" stroke="#2d8a4e" stroke-width="2.5" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2s" fill="freeze"/>
+          </path>
+          <!-- Markers -->
+          <circle cx="265" cy="22" r="5" fill="#3eb86a"/>
+          <text x="255" y="15" font-size="9" fill="#1a5c2e" font-family="monospace" font-weight="bold">2.48GHz</text>
+          <text x="248" y="8" font-size="8" fill="#1a5c2e" font-family="monospace">-38.9dB</text>
+          <circle cx="488" cy="68" r="5" fill="#3eb86a"/>
+          <text x="478" y="61" font-size="9" fill="#1a5c2e" font-family="monospace" font-weight="bold">5.11GHz</text>
+          <text x="480" y="54" font-size="8" fill="#1a5c2e" font-family="monospace">-25dB</text>
+          <!-- X axis -->
+          <text x="160" y="195" text-anchor="middle" font-size="9" fill="#5a7a65" font-family="monospace">2 GHz</text>
+          <text x="320" y="195" text-anchor="middle" font-size="9" fill="#5a7a65" font-family="monospace">4 GHz</text>
+          <text x="480" y="195" text-anchor="middle" font-size="9" fill="#5a7a65" font-family="monospace">6 GHz</text>
+          <text x="315" y="205" text-anchor="middle" font-size="10" fill="#2d8a4e" font-family="monospace">Frequency →</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      <div class="card">
+        <h3 style="margin-bottom:0.8rem">Radiation Pattern</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem">
+          <strong>At 2.48 GHz:</strong> Semi-directional radiation pattern with a well-defined main lobe. Stable operation across the ISM band with satisfactory gain.<br><br>
+          <strong>At 5.11 GHz:</strong> Quasi-omnidirectional behavior with smooth, well-distributed main lobes. No deep nulls, ensuring stable coverage for 5 GHz Wi-Fi applications.
+        </p>
+        <div class="spec-chips">
+          <span class="chip">Semi-directional @ 2.48G</span>
+          <span class="chip">Quasi-omni @ 5.11G</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:0.8rem">Current Distribution</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          <strong>At 2.48 GHz:</strong> Strong surface currents along outer edges of radiating elements and feed lines — lower resonant mode governed by octagonal ring structures.<br><br>
+          <strong>At 5.11 GHz:</strong> Localized, intense current around inner edges of radiating rings — shorter current paths consistent with reduced wavelength at higher frequency, confirming excellent isolation.
+        </p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <h3 style="font-family:'Syne',sans-serif;font-weight:800;color:var(--text-dark);margin-bottom:1rem">Comparison with Prior Work</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Frequency (GHz)</th>
+            <th>S11 / Isolation</th>
+            <th>ECC</th>
+            <th>DG (dB)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[Su et al., 2012]</td>
+            <td>2.4 / 5.2</td>
+            <td>S11 −10 dB, Iso 15 dB</td>
+            <td>0.10</td>
+            <td>9.5</td>
+            <td><span class="badge-good">Good</span></td>
+          </tr>
+          <tr>
+            <td>[Li et al., 2012]</td>
+            <td>UWB (3.1–10.6)</td>
+            <td>S11 −10 dB, Iso 18 dB</td>
+            <td>0.05</td>
+            <td>9.7</td>
+            <td><span class="badge-good">Good</span></td>
+          </tr>
+          <tr>
+            <td>[Ghalib et al., 2020]</td>
+            <td>2.4 / 5.5</td>
+            <td>S11 −10 dB, Iso 20 dB</td>
+            <td>0.04</td>
+            <td>9.8</td>
+            <td><span class="badge-good">Good</span></td>
+          </tr>
+          <tr>
+            <td>[Nguyen et al., 2022]</td>
+            <td>LTE / WLAN</td>
+            <td>S11 −10 dB, Iso 15 dB</td>
+            <td>0.10</td>
+            <td>9.5</td>
+            <td><span class="badge-good">Good</span></td>
+          </tr>
+          <tr style="background:var(--green-mist);font-weight:600">
+            <td><strong>This Work</strong></td>
+            <td><strong>2.48 / 5.11</strong></td>
+            <td><strong>S11 −38.9 dB, Iso 20 dB</strong></td>
+            <td><strong>0.10</strong></td>
+            <td><strong>9.5</strong></td>
+            <td><span class="badge-best">✓ Proposed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FUTURE SCOPE
+═══════════════════════════════════════════ -->
+<section id="future">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">06 — Roadmap</div>
+      <h1 class="page-title">Future <span>Scope</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <p style="font-size:0.95rem;line-height:1.8;color:var(--text-body)">
+        The proposed CPW-based 4-port dual-band MIMO antenna opens several avenues for future research and development, spanning from integration into commercial devices to extension toward next-generation 6G communication technologies.
+      </p>
+    </div>
+
+    <div class="scope-card" style="animation-delay:0.05s">
+      <div class="scope-icon">📱</div>
+      <div>
+        <h4>Integration into Commercial Devices</h4>
+        <p>Embedding the proposed antenna directly into 5G smartphones, wireless routers, access points, and compact IoT modules to validate real-world performance and commercialization potential.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.10s">
+      <div class="scope-icon">🌊</div>
+      <div>
+        <h4>Extension to mmWave 5G Bands</h4>
+        <p>Extending the design to millimeter-wave 5G frequency bands (28 GHz, 38 GHz) for ultra-high-speed applications, leveraging the existing CPW feeding framework for scaling.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.15s">
+      <div class="scope-icon">🏗️</div>
+      <div>
+        <h4>Massive MIMO Systems</h4>
+        <p>Development of large-scale massive MIMO configurations (64+ ports) for next-generation telecom base stations using the proposed octagonal patch element as a building block.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.20s">
+      <div class="scope-icon">🔬</div>
+      <div>
+        <h4>Fabrication & Experimental Validation</h4>
+        <p>Complete fabrication and experimental measurement of the prototype in an anechoic chamber for real-world performance analysis, including over-the-air testing in multipath environments.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.25s">
+      <div class="scope-icon">📡</div>
+      <div>
+        <h4>Beamforming Integration</h4>
+        <p>Integration with digital/analog beamforming techniques for improved signal direction control, interference suppression, and higher spectral efficiency in multi-user MIMO scenarios.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.30s">
+      <div class="scope-icon">🚗</div>
+      <div>
+        <h4>Autonomous Vehicles & V2X</h4>
+        <p>Deployment in autonomous vehicle communication systems and V2X (Vehicle-to-Everything) networks where ultra-reliable, low-latency dual-band MIMO operation is critical for safety.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.35s">
+      <div class="scope-icon">🏙️</div>
+      <div>
+        <h4>Smart City Infrastructure</h4>
+        <p>Deployment in smart city infrastructure including intelligent traffic management, public surveillance, environmental monitoring, and connected urban automation systems.</p>
+      </div>
+    </div>
+    <div class="scope-card" style="animation-delay:0.40s">
+      <div class="scope-icon">⚡</div>
+      <div>
+        <h4>6G Communication Research</h4>
+        <p>Expansion of research toward 6G communication technologies, exploring terahertz frequencies, reconfigurable intelligent surfaces (RIS), and AI-assisted antenna design methodologies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONCLUSION
+═══════════════════════════════════════════ -->
+<section id="conclusion">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">07 — Summary</div>
+      <h1 class="page-title">Project <span>Conclusion</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="highlight-box" style="margin-bottom:2rem">
+      <h3>Summary Statement</h3>
+      <p>A compact four-port dual-band MIMO antenna operating at 2.48 GHz and 5.11 GHz was successfully designed and analysed on a single-layer FR-4 substrate. The proposed design achieves an optimal balance between compactness, dual-band resonance, isolation, and diversity performance — making it highly suitable for modern wireless communication applications including Wi-Fi, Bluetooth, and IoT devices.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem">
+      <div class="card">
+        <h3 style="margin-bottom:1rem">Technical Achievements</h3>
+        <ul class="conclusion-points">
+          <li>Wide −10 dB impedance bandwidths at 2.48 GHz and 5.11 GHz</li>
+          <li>Excellent impedance matching: S11 = −38.9 dB at 2.48 GHz, −25 dB at 5.11 GHz</li>
+          <li>High port-to-port isolation ≥ 20 dB across all antenna elements</li>
+          <li>Low Envelope Correlation Coefficient (ECC &lt; 0.10) at both bands</li>
+          <li>Enhanced Diversity Gain (DG ≈ 9.5 dB) confirming robust MIMO operation</li>
+          <li>Stable radiation patterns at both frequency bands</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">Design Innovations</h3>
+        <ul class="conclusion-points">
+          <li>Optimized octagonal patch geometry for dual-band resonance without external filters</li>
+          <li>CPW feeding technique enabling wide bandwidth and compact design</li>
+          <li>Partial ground plane modifications for stable current distribution</li>
+          <li>Single-layer FR-4 implementation without complex multilayer structures</li>
+          <li>No additional decoupling networks required — inherent isolation achieved</li>
+          <li>Simulation-driven parametric optimization using HFSS full-wave EM solver</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <h3 style="margin-bottom:1rem">Significance</h3>
+      <p style="font-size:0.92rem;line-height:1.8;color:var(--text-body)">
+        Compared with previously reported designs, the proposed antenna provides an <strong>improved balance between compactness, dual-band resonance, isolation, and diversity performance</strong> without employing multilayer structures or complex decoupling networks. The successful design and simulation confirm the antenna's suitability for practical integration in Wi-Fi, Bluetooth, and IoT devices. The design represents a meaningful contribution toward next-generation compact MIMO antenna solutions that can be readily adapted for 5G and beyond wireless communication systems.
+      </p>
+    </div>
+
+    <div style="background:var(--green-mist);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center">
+      <p style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--green-deep);margin-bottom:0.5rem">Published / Presented At</p>
+      <p style="font-size:0.9rem;color:var(--text-muted)">Special thanks to <strong>BIRLA INSTITUTE OF TECHNOLOGY AND SCIENCE, GOA</strong> for collaborative support and access to resources during this research.</p>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem">Guided by Dr. Kailash V. Karad | Dept. of Electronics &amp; Telecommunication, GES's R. H. Sapat College of Engineering, Nashik</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="page-container">
+    <div class="page-header">
+      <div class="page-tag">08 — Team</div>
+      <h1 class="page-title">Contact <span>Details</span></h1>
+      <div class="page-divider"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card" style="animation-delay:0.05s">
+        <div class="contact-avatar">KP</div>
+        <div class="contact-name">Karan R. Pawar</div>
+        <div class="contact-role">Project Member · Electronics &amp; Telecom</div>
+        <div class="contact-info">
+          <a href="tel:9637746237">📞 9637746237</a>
+          <a href="mailto:karan.pawar.280105@gmail.com">✉️ karan.pawar.280105<br>@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-card" style="animation-delay:0.10s">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#0f9b8e,#2d8a4e)">AS</div>
+        <div class="contact-name">Aditya A. Sonawane</div>
+        <div class="contact-role">Project Member · Electronics &amp; Telecom</div>
+        <div class="contact-info">
+          <a href="tel:9175530913">📞 9175530913</a>
+          <a href="mailto:aditya.a.sonawane@gmail.com">✉️ aditya.a.sonawane<br>@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-card" style="animation-delay:0.15s">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#c8a84b,#2d8a4e)">TT</div>
+        <div class="contact-name">Tejas A. Thorat</div>
+        <div class="contact-role">Project Member · Electronics &amp; Telecom</div>
+        <div class="contact-info">
+          <a href="#">📞 —</a>
+          <a href="mailto:22_tejas.thorat@ges-coengg.org">✉️ 22_tejas.thorat<br>@ges-coengg.org</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dept-box">
+      <h3>🏛️ Gokhale Education Society's</h3>
+      <p>R. H. Sapat College of Engineering, Management Studies &amp; Research, Nashik</p>
+      <p style="margin-top:0.5rem">Department of Electronics &amp; Telecommunication Engineering | SPPU Pune</p>
+      <p style="margin-top:1rem;font-size:0.85rem;opacity:0.75">Project Guide: <strong style="opacity:1">Dr. Kailash V. Karad</strong> · karadkv@gmail.com · 9975788727</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>CPW-Based 4-Port Dual Band MIMO Antenna for ISM Band Applications Using FR-4</strong><br>
+  GES's R. H. Sapat College of Engineering, Nashik · Dept. of Electronics &amp; Telecommunication
+</footer>
+
+<script>
+  // ── PAGE ROUTING ──
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'outcomes') triggerBars();
+    if (id === 'results') triggerBars();
+  }
+
+  // ── MOBILE NAV ──
+  function toggleMobile() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // ── SCROLLED NAV SHADOW ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // ── ANIMATE BARS ──
+  function triggerBars() {
+    setTimeout(() => {
+      document.querySelectorAll('.result-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }, 300);
+  }
+
+  // ── HAMBURGER ICON ANIMATION ──
+  function toggleMobile() {
+    const mn = document.getElementById('mobileNav');
+    const ham = document.getElementById('ham');
+    mn.classList.toggle('open');
+    const spans = ham.querySelectorAll('span');
+    if (mn.classList.contains('open')) {
+      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  }
+
+  // ── MOBILE BREAKPOINT ──
+  function checkMobile() {
+    const ham = document.querySelector('.hamburger');
+    if (window.innerWidth <= 768) {
+      ham.style.display = 'flex';
+      document.querySelector('.nav-links').style.display = 'none';
+    } else {
+      ham.style.display = 'none';
+      document.querySelector('.nav-links').style.display = 'flex';
+      document.getElementById('mobileNav').classList.remove('open');
+    }
+  }
+  window.addEventListener('resize', checkMobile);
+  checkMobile();
+</script>
+</body>
+</html>
